@@ -1,0 +1,165 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="container">
+    <h2 class="mt-4">Admin Dashboard</h2>
+
+    <!-- Date Filter -->
+    <form method="get" class="d-flex justify-content-start align-items-center gap-2 mt-3">
+        <label for="date" class="form-label mb-0"><strong>Select Date:</strong></label>
+        <input type="date" name="date" id="date" class="form-control w-auto" value="{{ selected_date|date:'Y-m-d' }}">
+        <button type="submit" class="btn btn-outline-primary">Filter</button>
+    </form>
+
+    <!-- Summary Cards -->
+    <div class="row mt-4">
+        <div class="col-md-6">
+            <div class="card text-white bg-primary mb-3">
+                <div class="card-body">
+                    <h5 class="card-title">👨‍⚕️ Total Doctors</h5>
+                    <p class="card-text fs-3">{{ total_doctors }}</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-6">
+            <div class="card text-white bg-success mb-3">
+                <div class="card-body">
+                    <h5 class="card-title">📅 Appointments Today  ({{ selected_date|date:"M d, Y" }})</h5>
+                    <p class="card-text fs-3">{{ total_appointments_on_date }}</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Appointment Status Summary for Selected Date -->
+    <div class="row mt-3">
+        <div class="col-md-4">
+            <div class="card text-white bg-warning mb-3">
+                <div class="card-body">
+                    <h5 class="card-title">🕒 Scheduled ({{ selected_date|date:"M d, Y" }})</h5>
+                    <p class="card-text fs-4">{{ scheduled_count }}</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-4">
+            <div class="card text-white bg-success mb-3">
+                <div class="card-body">
+                    <h5 class="card-title">✅ Completed ({{ selected_date|date:"M d, Y" }})</h5>
+                    <p class="card-text fs-4">{{ completed_count }}</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-4">
+            <div class="card text-white bg-danger mb-3">
+                <div class="card-body">
+                    <h5 class="card-title">❌ Cancelled ({{ selected_date|date:"M d, Y" }})</h5>
+                    <p class="card-text fs-4">{{ cancelled_count }}</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Doctors List -->
+    <div class="card mt-4">
+        <div class="card-header">
+            <h4>Doctors List</h4>
+        </div>
+        <div class="card-body">
+            <table class="table table-bordered">
+                <thead>
+                    <tr>
+                        <th>Doctor Name</th>
+                        <th>Specialization</th>
+                        <th>Schedule</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for doctor in doctors %}
+                    <tr>
+                        <td>{{ doctor.user.username }}</td>
+                        <td>{{ doctor.specialization }}</td>
+                        <td>{{ doctor.schedule }}</td>
+                    </tr>
+                    {% empty %}
+                    <tr>
+                        <td colspan="3" class="text-center">No doctors registered yet.</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <!-- Patients List -->
+    <div class="card mt-4">
+        <div class="card-header">
+            <h4>Patients List</h4>
+        </div>
+        <div class="card-body">
+            <table class="table table-bordered">
+                <thead>
+                    <tr>
+                        <th>Patient Name</th>
+                        <th>Contact</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for patient in patients %}
+                    <tr>
+                        <td>{{ patient.user.username }}</td>
+                        <td>
+                            {% if patient.contact %}
+                                {{ patient.contact }}
+                            {% else %}
+                                No Contact Info
+                            {% endif %}
+                        </td>
+                    </tr>
+                    {% empty %}
+                    <tr>
+                        <td colspan="2" class="text-center">No patients registered yet.</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <!-- Appointments List -->
+    <div class="card mt-4">
+        <div class="card-header">
+            <h4>Appointments</h4>
+        </div>
+        <div class="card-body">
+            <table class="table table-bordered">
+                <thead>
+                    <tr>
+                        <th>Doctor</th>
+                        <th>Patient</th>
+                        <th>Date & Time</th>
+                        <th>Status</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for appointment in appointments %}
+                    <tr>
+                        <td>{{ appointment.doctor.user.username }}</td>
+                        <td>{{ appointment.patient.user.username }}</td>
+                        <td>{{ appointment.date|date:"M d, Y" }} - {{ appointment.time }}</td>
+                        <td>{{ appointment.status }}</td>
+                    </tr>
+                    {% empty %}
+                    <tr>
+                        <td colspan="4" class="text-center">No appointments available.</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+</div>
+{% endblock %}
