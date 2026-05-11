@@ -35,6 +35,7 @@ LOGIN_REDIRECT_URL = None  # Remove automatic redirection
 import os
 
 STATIC_URL = '/static/'
+STATIC_ROOT = os.path.join(BASE_DIR, 'staticfiles')
 
 STATICFILES_DIRS = [
     os.path.join(BASE_DIR, 'static'),
